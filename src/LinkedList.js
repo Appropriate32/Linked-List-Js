@@ -156,6 +156,37 @@ class LinkedList {
       previousNode = insertNode;
     }
   }
+
+  removeAt(index) {
+    if (index < 0) throw new RangeError("Index can't be less than 0");
+    if (this.headNode === null) throw new RangeError("Index out of bounds");
+
+    if (index === 0) {
+      const deletedNode = this.headNode;
+      this.headNode = this.headNode.nextNode;
+      deletedNode.nextNode = null;
+      return deletedNode;
+    }
+
+    let currentNode = this.headNode;
+    let previousNode = null;
+    let counter = 0;
+
+    while (currentNode && counter < index) {
+      previousNode = currentNode;
+      currentNode = currentNode.nextNode;
+      counter++;
+    }
+
+    if (currentNode === null || counter !== index)
+      throw new RangeError("Index out of bounds");
+
+    previousNode.nextNode = currentNode.nextNode;
+
+    currentNode.nextNode = null;
+
+    return currentNode;
+  }
 }
 
 export default LinkedList;

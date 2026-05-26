@@ -125,6 +125,37 @@ class LinkedList {
 
     return parts.join(" -> ");
   }
+
+  insertAt(index, ...values) {
+    if (index < 0) throw new RangeError("Index can't be less than 0");
+    if (values.length === 0) return;
+
+    let currentNode = this.headNode;
+    let previousNode = null;
+    let counter = 0;
+
+    while (currentNode && counter < index) {
+      previousNode = currentNode;
+      currentNode = currentNode.nextNode;
+      counter++;
+    }
+
+    if (counter !== index) throw new RangeError("Index out of bounds");
+
+    for (const value of values) {
+      const insertNode = new Node(value);
+
+      if (previousNode === null) {
+        insertNode.nextNode = this.headNode;
+        this.headNode = insertNode;
+      } else {
+        previousNode.nextNode = insertNode;
+        insertNode.nextNode = currentNode;
+      }
+
+      previousNode = insertNode;
+    }
+  }
 }
 
 export default LinkedList;
